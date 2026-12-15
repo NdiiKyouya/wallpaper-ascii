@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080b12" />
+    <title>ASCII Drift</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="wallpaper" aria-label="Wallpaper ASCII bergerak"></canvas>
+
+    <main class="hud">
+      <p id="eyebrow" class="eyebrow">WALLPAPER / 001</p>
+      <h1>ASCII<br /><span>DRIFT</span></h1>
+      <p class="status"><i></i> <span id="statusText">SYSTEM ACTIVE</span></p>
+    </main>
+
+    <aside class="size-panel" aria-label="Pengaturan ukuran wallpaper">
+      <label for="resolutionSelect">UKURAN OUTPUT</label>
+      <select id="resolutionSelect">
+        <option value="window">SESUAI JENDELA</option>
+        <option value="1280x720">1280 × 720</option>
+        <option value="1920x1080" selected>1920 × 1080</option>
+        <option value="2560x1440">2560 × 1440</option>
+        <option value="3840x2160">3840 × 2160</option>
+        <option value="custom">UKURAN KHUSUS</option>
+      </select>
+      <div id="customSize" class="custom-size" hidden>
+        <input id="customWidth" type="number" min="320" max="7680" value="1920" aria-label="Lebar output dalam piksel" />
+        <span>×</span>
+        <input id="customHeight" type="number" min="200" max="4320" value="1080" aria-label="Tinggi output dalam piksel" />
+        <button id="applySizeButton" type="button">TERAPKAN</button>
+      </div>
+      <label for="fitSelect">PENYESUAIAN GAMBAR</label>
+      <select id="fitSelect">
+        <option value="contain" selected>SESUAIKAN (TANPA POTONG)</option>
+        <option value="cover">PENUHI (POTONG)</option>
+        <option value="stretch">RENTANGKAN</option>
+      </select>
+      <label for="characterSize">UKURAN KARAKTER</label>
+      <div class="glyph-size-control">
+        <input id="characterSize" type="range" min="5" max="24" value="8" />
+        <output id="characterSizeValue" for="characterSize">8 px</output>
+      </div>
+      <output id="resolutionInfo" aria-live="polite"></output>
+      <button id="cropButton" class="crop-button" type="button" disabled>POTONG SUMBER</button>
+      <button id="previewButton" class="crop-button" type="button" disabled>PREVIEW LAYAR PENUH</button>
+    </aside>
+
+    <button id="exitPreviewButton" class="preview-exit" type="button" hidden>KELUAR PREVIEW <span>×</span></button>
+
+    <div id="cropDialog" class="crop-dialog" role="dialog" aria-modal="true" aria-labelledby="cropTitle" hidden>
+      <section class="crop-card">
+        <header>
+          <div>
+            <p class="eyebrow">EDIT SOURCE</p>
+            <h2 id="cropTitle">Pilih area crop</h2>
+          </div>
+          <p>Seret pada foto/video untuk memilih area.</p>
+        </header>
+        <div id="cropStage" class="crop-stage">
+          <div id="cropSelection" class="crop-selection"></div>
+          <div id="cropSurface" class="crop-surface" aria-label="Pilih area crop dengan menyeret"></div>
+        </div>
+        <footer>
+          <button id="resetCropButton" type="button">RESET</button>
+          <div>
+            <button id="cancelCropButton" type="button">BATAL</button>
+            <button id="applyCropButton" class="primary" type="button">TERAPKAN CROP</button>
+          </div>
+        </footer>
+      </section>
+    </div>
+
+    <div class="controls" aria-label="Pengaturan wallpaper">
+      <input id="fileInput" type="file" accept="image/*,video/*" hidden />
+      <button id="uploadButton" type="button" aria-label="Pilih foto atau video">
+        <span>↑</span>
+        <b>UPLOAD</b>
+      </button>
+      <button id="exportButton" type="button" aria-label="Unduh wallpaper PNG" disabled>
+        <span>↓</span>
+        <b>PNG</b>
+      </button>
+      <button id="recordButton" type="button" aria-label="Rekam wallpaper WebM 10 detik" disabled>
+        <span>●</span>
+        <b>WEBM</b>
+      </button>
+      <button id="pauseButton" type="button" aria-label="Jeda animasi">
+        <span>Ⅱ</span>
+        <b>PAUSE</b>
+      </button>
+      <button id="densityButton" type="button" aria-label="Ubah kepadatan">
+        <span>◫</span>
+        <b>DENSE</b>
+      </button>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
